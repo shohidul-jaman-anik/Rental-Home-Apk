@@ -4,6 +4,20 @@ export const globalStyles = StyleSheet.create({
     container: {
         flex: 1,
     },
+    stackHeaderContainer: {
+        flexDirection: "row",
+        alignItems:"center",
+    },
+    stackTitleText: {
+        fontWeight: 'bold',
+        fontSize: 20,
+        color: "white",
+        marginLeft:10
+    },
+    stackTitleImg: {
+        height:30,
+        width:30,
+    },
     heading: {
         fontFamily: 'sans-serif',
         fontSize: 36,
