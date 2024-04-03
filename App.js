@@ -12,9 +12,25 @@ const Stack = createNativeStackNavigator();
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator initialRouteName="Home"
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: "orange"
+          },
+          headerTintColor: "white",
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 20
+          },
+          headerTitleAlign: 'center',
+          headerBackTitleVisible: false,
+          headerBackTitleStyle: {
+            fontWeight: 'normal'
+          },
+          headerShown: true
+        }}>
         <Stack.Screen name="Home" component={HomeScreens} />
-        <Stack.Screen name="About" component={AboutScreen} />
+        <Stack.Screen name="About" component={AboutScreen} options={{title:"Our Company"}}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
