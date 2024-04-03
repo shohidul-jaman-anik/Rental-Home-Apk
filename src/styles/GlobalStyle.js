@@ -1,6 +1,9 @@
 const { StyleSheet } = require("react-native");
 
 export const globalStyles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
     heading: {
         fontFamily: 'sans-serif',
         fontSize: 36,
