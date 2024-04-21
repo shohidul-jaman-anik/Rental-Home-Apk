@@ -2,12 +2,12 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 
-const TenantsDashboard = ({ navigation }) => {
+const MessagesScreen = ({ navigation }) => {
     return (
         <View>
-            <Text>Dashboard Screen</Text>
+            <Text>Message Property Screen</Text>
         </View>
     );
 };
 
-export default TenantsDashboard;
+export default MessagesScreen;

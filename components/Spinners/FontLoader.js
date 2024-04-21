@@ -1,19 +1,26 @@
-import React from 'react';
-import { ActivityIndicator} from 'react-native';
-import { useFonts } from 'expo-font';
-import { Inter_400Regular, Inter_700Bold } from '@expo-google-fonts/inter';
+// import { ActivityIndicator } from 'react-native';
+import {
+    useFonts,
+    Lato_400Regular,
+    Lato_400Regular_Italic,
+    Lato_700Bold,
+    Lato_700Bold_Italic,
+} from '@expo-google-fonts/lato';
 
 const FontLoader = ({ children }) => {
     let [fontsLoaded] = useFonts({
-        "inter-regular": Inter_400Regular,
-        "inter-bold": Inter_700Bold,
+        Lato_400Regular,
+        Lato_400Regular_Italic,
+        Lato_700Bold,
+        Lato_700Bold_Italic,
     });
 
     if (!fontsLoaded) {
-        return <ActivityIndicator />;
+        return null;
     }
 
     return children;
 };
 
 export default FontLoader;
+

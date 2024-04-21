@@ -2,12 +2,12 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 
-const FavoritesScreen = ({ navigation }) => {
+const LocationScreens = ({ navigation }) => {
     return (
         <View>
-            <Text>Favourites Property Screen</Text>
+            <Text>Location Screen</Text>
         </View>
     );
 };
 
-export default FavoritesScreen;
+export default LocationScreens;

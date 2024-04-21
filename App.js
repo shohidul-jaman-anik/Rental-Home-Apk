@@ -1,28 +1,35 @@
 import React, { useState } from 'react';
-import { View, Text, Modal, TouchableOpacity } from 'react-native';
+import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeIcon from 'react-native-vector-icons/FontAwesome';
-import UsersIcon from 'react-native-vector-icons/FontAwesome5';
-import DashboardIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import FavoritesIcon from 'react-native-vector-icons/MaterialIcons';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
+// Icon Import:
+import HomeIcon from 'react-native-vector-icons/FontAwesome';
+import MessageIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import BookmarkIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import LocationIcon from 'react-native-vector-icons/Entypo';
+
+// Page Import:
 import HomeScreens from './app/screens/HomeScreens/HomeScreens';
-import AboutScreen from './app/screens/AboutScreen/AboutScreen';
 import CustomHeader from './app/screens/HomeScreens/CustomHeader';
 import RegisterScreen from './app/screens/AuthScreens/RegisterScreen';
 import LoginScreens from './app/screens/AuthScreens/LoginScreens';
-import AccountScreen from './app/screens/AccountScreen/AccountScreen';
-import TenantsDashboard from './app/screens/TenantsDashboard/TenantsDashboard';
-import FavoritesScreen from './app/screens/FavoritesScreen/FavoritesScreen';
-import StatesList from './app/screens/HomeScreens/StatesList';
+import TenantsDashboard from './app/screens/TenantsDashboard/ProfileHomePage/TenantsDashboard';
 import PropertyPage from './app/screens/StatePage/PropertyPage';
 import PropertyDetails from './app/screens/StatePage/PropertyDetails/PropertyDetails';
+import AllReviewsScreen from './app/screens/StatePage/PropertyDetails/AllReviewsScreen';
+import userImg from './assets/images/user.png';
+import ChangePasswordScreen from './app/screens/TenantsDashboard/ProfileSubPage/GeneralSubProfile/ChangePasswordScreen';
+import MessagesScreen from './app/screens/MessagesScreen/MessagesScreen';
+import LocationScreens from './app/screens/LocationScreens/LocationScreens';
+import PrivacyPolicyScreen from './app/screens/TenantsDashboard/ProfileSubPage/GeneralSubProfile/PrivacyPolicyScreen';
 
 // Create navigator
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 
 export default function App() {
   return (
@@ -30,14 +37,14 @@ export default function App() {
       <Stack.Navigator>
         {/* Main Screen */}
         <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+        <Stack.Screen name="Drawer" component={MainDrawer} options={{ headerShown: false }} />
 
         {/* Others Screen Route */}
-        <Stack.Screen name="Login" component={LoginScreens}
+        {/* <Stack.Screen name="Login" component={LoginScreens}
           options={{
-            // headerTransparent: true,
             headerTitle: "",
           }}
-        />
+        /> */}
         <Stack.Screen name="Register" component={RegisterScreen}
           options={{
             headerTitle: "",
@@ -50,6 +57,23 @@ export default function App() {
         />
         <Stack.Screen name="PropertyDetails" component={PropertyDetails}
           options={{
+            headerTransparent: true,
+            headerTitle: "",
+            headerTintColor: 'gray'
+          }}
+        />
+        <Stack.Screen name="AllReviewsScreen" component={AllReviewsScreen}
+          options={{
+            headerTitle: "",
+          }}
+        />
+        <Stack.Screen name="ChangePassword" component={ChangePasswordScreen}
+          options={{
+            headerTitle: "",
+          }}
+        />
+        <Stack.Screen name="PrivacyPolicyScreen" component={PrivacyPolicyScreen}
+          options={{
             headerTitle: "",
           }}
         />
@@ -57,6 +81,17 @@ export default function App() {
     </NavigationContainer>
   );
 }
+
+const MainDrawer = () => {
+  return (
+    <Drawer.Navigator initialRouteName="Login">
+      <Drawer.Screen
+        name="Login"
+        component={LoginScreens}
+      />
+    </Drawer.Navigator>
+  );
+};
 
 
 const MainTabs = () => {
@@ -73,44 +108,43 @@ const MainTabs = () => {
           name="Home"
           component={HomeScreens}
           options={{
-            tabBarLabel: 'Home',
+            headerShown: false,
             tabBarIcon: () => (
               <HomeIcon name="home" size={25} color="gray" />
             ),
-            headerTitle: () => <CustomHeader title="Home" />,
           }}
         />
         <Tab.Screen
-          name="Favorites"
-          component={FavoritesScreen}
+          name="Message"
+          component={MessagesScreen}
           options={{
-            tabBarLabel: 'Favorites',
+            tabBarLabel: 'Message',
             tabBarIcon: () => (
-              <FavoritesIcon name="favorite" size={25} color="gray" />
+              <MessageIcon name="message-text" size={25} color="gray" />
             ),
-            headerTitle: () => <CustomHeader title="Favorites" />,
+            headerTitle: () => <CustomHeader title="Message" />,
           }}
         />
         <Tab.Screen
-          name="Dashboard"
-          component={TenantsDashboard}
+          name="Location"
+          component={LocationScreens}
           options={{
-            tabBarLabel: 'Dashboard',
+            tabBarLabel: 'Location',
             tabBarIcon: () => (
-              <DashboardIcon name="view-dashboard" size={25} color="gray" />
+              <LocationIcon name="location" size={25} color="gray" />
             ),
-            headerTitle: () => <CustomHeader title="Dashboard" />,
+            headerTitle: () => <CustomHeader title="Location" />,
           }}
         />
+
         <Tab.Screen
-          name="Account"
-          component={AccountScreen}
+          name="Bookmark"
+          component={MainDrawer}
           options={{
-            tabBarLabel: 'Account',
+            headerShown: false,
             tabBarIcon: () => (
-              <UsersIcon name="user-alt" size={20} color="gray" />
+              <BookmarkIcon name="bookmark-minus" size={25} color="gray" />
             ),
-            headerTitle: () => <CustomHeader title="Account" />,
           }}
         // listeners={({ navigation, route }) => ({
         //   tabPress: (e) => {
@@ -119,6 +153,19 @@ const MainTabs = () => {
         //   },
         // })}
         />
+        <Tab.Screen
+          name="Dashboard"
+          component={TenantsDashboard}
+          options={{
+            tabBarLabel: 'Dashboard',
+            tabBarIcon: () => (
+              <Image source={userImg}
+                style={{ width:27, height: 27, resizeMode: 'contain' }} />
+            ),
+            headerTitle: () => <CustomHeader title="Dashboard" />,
+          }}
+        />
+
       </Tab.Navigator>
 
       {/* Modal for Account Screen */}

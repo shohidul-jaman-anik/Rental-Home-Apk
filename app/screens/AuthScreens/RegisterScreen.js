@@ -11,7 +11,7 @@ const RegisterScreen = ({ navigation }) => {
     };
 
     return (
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.registerContainer}>
                 <View style={styles.registerBox}>
                     <Text style={styles.title}>Create Account</Text>
@@ -167,9 +167,9 @@ const styles = StyleSheet.create({
         width: "auto",
         borderColor: '#F1F1FF',
         borderWidth: 1.5,
+        borderRadius: 10,
         paddingHorizontal: 12,
         backgroundColor: "#F4F4F5",
-        borderRadius: 10,
         elevation: 2,
     },
     error: {

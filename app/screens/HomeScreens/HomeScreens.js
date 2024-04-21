@@ -8,9 +8,9 @@ import ProcessStep from './ProcessStep';
 const HomeScreens = ({ navigation }) => {
     return (
         <View>
-            <ScrollView>
+            <ScrollView showsVerticalScrollIndicator={false}>
                 <HeroSection />
-                <ProcessStep />
+                {/* <ProcessStep /> */}
                 <StatesList navigation={navigation} />
             </ScrollView>
         </View>

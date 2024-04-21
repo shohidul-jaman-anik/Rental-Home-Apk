@@ -65,7 +65,7 @@ const LoginScreens = () => {
                 </TouchableOpacity>
                 <View style={styles.signup}>
                     <Text>Don't have an account?{' '}</Text>
-                <TouchableOpacity onPress={() => navigation.navigate('Registration')}>
+                    <TouchableOpacity onPress={() => navigation.navigate('Register')}>
                         <Text style={styles.signupLink}>Sign Up</Text>
                     </TouchableOpacity>
                 </View>

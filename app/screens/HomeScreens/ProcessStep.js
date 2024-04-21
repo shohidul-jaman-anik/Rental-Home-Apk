@@ -72,7 +72,7 @@ const ProcessStep = () => {
     ];
 
     return (
-        <View style={{ flex: 1, backgroundColor: "#F7F7F7", paddingTop: 35, paddingBottom: 45, paddingHorizontal: 12, }}>
+        <View style={{ flex: 1, backgroundColor: "#F7F7F7", paddingTop: 25, paddingBottom: 35, paddingHorizontal: 12, }}>
             <Text style={{ fontSize: 28, paddingBottom: 18, textAlign: 'center', fontWeight: 'bold', color: '#18181B' }}>
                 How It Works
             </Text>
@@ -113,6 +113,7 @@ const ProcessStep = () => {
                 ref={containerRef}
                 onScroll={handleScroll}
                 scrollEventThrottle={16}
+                showsVerticalScrollIndicator={false}
             >
                 {stepsData.map((e, key) => (
                     <React.Fragment key={key}>

@@ -1,138 +1,117 @@
-import React, { useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, Image, Animated, Dimensions } from 'react-native';
-// import SearchBar from '../form/SearchBar';
-// import HomeNavbar from './HomeNavbar';
-// import { Container } from './Container';
-import banner8 from '../../../assets/images/Rental-Home-White.png';
-// import { banner8, banner9 } from '../../../assets/images';
+import React, { useRef, useEffect, useState } from 'react';
+import { View, Text, StyleSheet, Image, Animated, ImageBackground, FlatList } from 'react-native';
 import { statusData } from '../../../constants/inputData';
-import { globalStyles } from '../../styles/GlobalStyle';
-// import FontLoader from '../../../components/Spinners/FontLoader';
+import SearchBar from '../../shared/Form/SearchBar';
 
 const HeroSection = () => {
+    const [firstHalfIndex, setFirstHalfIndex] = useState(0);
+    const [secondHalfIndex, setSecondHalfIndex] = useState(0);
+
+    useEffect(() => {
+        // Automatic sliding for first half (right to left)
+        const firstHalfTimer = setInterval(() => {
+            setFirstHalfIndex((prevIndex) => (prevIndex + 1) % firstHalf.length);
+        }, 3000); // Adjust the interval as needed
+
+        // Automatic sliding for second half (left to right)
+        const secondHalfTimer = setInterval(() => {
+            setSecondHalfIndex((prevIndex) => (prevIndex - 1 + secondHalf.length) % secondHalf.length);
+        }, 3000); // Adjust the interval as needed
+
+        return () => {
+            clearInterval(firstHalfTimer);
+            clearInterval(secondHalfTimer);
+        };
+    }, []);
+
     // Splitting statusData into two halves
     const firstHalf = statusData.slice(0, Math.ceil(statusData.length / 2));
     const secondHalf = statusData.slice(Math.ceil(statusData.length / 2));
 
-    const scrollX1 = useRef(new Animated.Value(0)).current;
-    const scrollX2 = useRef(new Animated.Value(0)).current;
-
-    useEffect(() => {
-        const interval1 = setInterval(() => {
-            Animated.timing(scrollX1, {
-                toValue: scrollX1._value + 300,
-                duration: 1000,
-                useNativeDriver: false
-            }).start();
-        }, 2000);
-
-        const interval2 = setInterval(() => {
-            Animated.timing(scrollX2, {
-                toValue: scrollX2._value - 300,
-                duration: 1000,
-                useNativeDriver: false
-            }).start();
-        }, 2000);
-
-        return () => {
-            clearInterval(interval1);
-            clearInterval(interval2);
-        };
-    }, [scrollX1, scrollX2]);
+    const renderCarouselItem = ({ item }) => (
+        <View style={styles.statusItem}>
+            <Image source={item.image} style={styles.statusImage} />
+            <Text style={styles.statusText}>{item.text}</Text>
+        </View>
+    );
 
     return (
-        <View style={[globalStyles.BlackSection]}>
-            <View style={[globalStyles.container, styles.heroContainer]}>
-                {/* <FontLoader> */}
-                    <Text style={globalStyles.title}>THE BEST PLACE TO RENT A HOME</Text>
-                    <Text style={globalStyles.subtitle}>SEARCH FOR MONTHLY RENTALS IN THE UNITED STATES OF AMERICA</Text>
-                    {/* <SearchBar /> */}
-                {/* </FontLoader> */}
-            </View>
+        <View>
+            <ImageBackground
+                source={require('../../../assets/images/bannerImg.png')}
+                style={styles.bannerContainer}
+                imageStyle={{ resizeMode: 'cover' }}
+            >
+                {/* <View style={styles.textContainer}>
+                    <Text style={styles.title}>THE BEST PLACE TO RENT A HOME</Text>
+                    <Text style={styles.subtitle}>SEARCH FOR MONTHLY RENTALS IN THE UNITED STATES OF AMERICA</Text>
+                </View> */}
+                <SearchBar />
+            </ImageBackground>
 
             {/* <View>
-                <Image
-                    source={banner8}
-                    style={styles.backgroundImage}
+                <FlatList
+                    data={firstHalf}
+                    horizontal
+                    inverted
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(item, index) => index.toString()}
+                    renderItem={renderCarouselItem}
+                    getItemLayout={(data, index) => ({ length: 100, offset: 100 * index, index })}
+                    initialScrollIndex={firstHalfIndex}
+                    pagingEnabled
+                    onScrollToIndexFailed={() => { }}
                 />
-                <View style={styles.statusContainer}>
-                    {firstHalf.map((e, key) => (
-                        <View key={key} style={styles.statusItem}>
-                            <Image
-                                source={e?.image}
-                                style={styles.statusImage}
-                            />
-                            <Text style={styles.statusText}>{e?.text}</Text>
-                        </View>
-                    ))}
-                </View>
-                <View style={styles.statusContainer}>
-                    {secondHalf.map((e, key) => (
-                        <View key={key} style={styles.statusItem}>
-                            <Image
-                                source={e.image}
-                                style={styles.statusImage}
-                            />
-                            <Text style={styles.statusText}>{e.text}</Text>
-                        </View>
-                    ))}
-                </View>
+                <FlatList
+                    data={secondHalf}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(item, index) => index.toString()}
+                    renderItem={renderCarouselItem}
+                    getItemLayout={(data, index) => ({ length: 100, offset: 100 * index, index })}
+                    initialScrollIndex={secondHalfIndex}
+                    pagingEnabled
+                    onScrollToIndexFailed={() => { }}
+                />
             </View> */}
-
-            <View>
-                {/* <Image source={banner8} style={styles.backgroundImage} /> */}
-                <Animated.ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    scrollEventThrottle={16}
-                    onScroll={Animated.event(
-                        [{ nativeEvent: { contentOffset: { x: scrollX1 } } }],
-                        { useNativeDriver: false }
-                    )}
-                >
-                    {firstHalf.map((item, index) => (
-                        <View key={index} style={styles.statusItem}>
-                            <Image source={item.image} style={styles.statusImage} />
-                            <Text style={styles.statusText}>{item.text}</Text>
-                        </View>
-                    ))}
-                </Animated.ScrollView>
-                <Animated.ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    scrollEventThrottle={16}
-                    onScroll={Animated.event(
-                        [{ nativeEvent: { contentOffset: { x: scrollX2 } } }],
-                        { useNativeDriver: false }
-                    )}
-                >
-                    {secondHalf.map((item, index) => (
-                        <View key={index} style={styles.statusItem}>
-                            <Image source={item.image} style={styles.statusImage} />
-                            <Text style={styles.statusText}>{item.text}</Text>
-                            {/* <FontLoader>
-                            </FontLoader> */}
-                        </View>
-                    ))}
-                </Animated.ScrollView>
-            </View>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-    heroContainer: {
-        paddingHorizontal: 35,
-    },
-    backgroundImage: {
-        flex: 1,
+    bannerContainer: {
+        width: '100%',
+        overflow: 'hidden',
         justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 15,
+        backgroundColor: 'rgba(255, 255, 255, 0.8)'
     },
-    // statusContainer: {
-    //     flexDirection: 'row',
-    //     zIndex: 50,
-    //     paddingHorizontal: 40,
-    // },
+    textContainer: {
+        paddingBottom: 15,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: 15,
+    },
+    statusContainer: {
+        flexDirection: 'row',
+    },
+    title: {
+        textAlign: 'center',
+        fontSize: 28,
+        marginBottom: 8,
+        color: 'white',
+        fontWeight: 'bold',
+        paddingHorizontal: 13,
+        textTransform: 'uppercase',
+    },
+    subtitle: {
+        textAlign: 'center',
+        fontSize: 18,
+        marginBottom: 16,
+        color: 'white',
+        textTransform: 'uppercase',
+    },
     statusItem: {
         alignItems: 'center',
         justifyContent: 'center',
@@ -146,8 +125,7 @@ const styles = StyleSheet.create({
     statusText: {
         textAlign: 'center',
         overflow: 'hidden',
-        color: "white",
-        // fontFamily:"inter-regular"
+        color: 'black',
     },
 });
 
